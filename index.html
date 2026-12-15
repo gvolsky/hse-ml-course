@@ -6,91 +6,222 @@
 <meta name="description" content="Introduction to Machine Learning — lecture slides and interactive examples.">
 <title>Introduction to Machine Learning</title>
 <style>
-:root{color-scheme:light;--paper:#faf9f5;--ink:#172d3b;--blue:#176b9b;--muted:#5d6a73;--line:#d5dcdd}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Arial,Helvetica,sans-serif}main{max-width:960px;margin:auto;padding:76px 32px 40px}.eyebrow{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-.04em;max-width:750px;margin:22px 0}header>p{color:var(--muted);max-width:650px}.contacts{display:flex;flex-wrap:wrap;gap:12px 32px;margin:28px 0 64px}a{color:var(--blue);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}h2{font-size:24px;letter-spacing:-.02em}.lecture{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;display:grid;grid-template-columns:90px 1fr;gap:24px}.number{color:var(--blue);font-size:48px;line-height:1.2;letter-spacing:-.05em}.lecture h3{font-size:27px;line-height:1.25;margin:0 0 14px}.lecture p{color:var(--muted);margin:0 0 20px;max-width:650px}.links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}.open{display:inline-block;background:var(--blue);color:white;padding:10px 20px;border-radius:4px;text-decoration:none}.open:hover{background:#12587f}.note{font-size:15px;color:var(--muted);margin-top:22px}footer{margin-top:64px;color:var(--muted);font-size:14px}footer p{margin:8px 0}@media(max-width:540px){main{padding:40px 22px}.contacts{margin-bottom:40px}.lecture{grid-template-columns:1fr;gap:12px}.number{font-size:30px}.lecture h3{font-size:24px}}
-.seminar{border-top:1px solid var(--line);padding:24px 0}.seminar h3{font-size:22px;margin:0 0 8px}.seminar p{color:var(--muted);margin:0 0 14px}.seminar .links{margin-top:12px}.seminar .open{font-size:16px}
+:root{
+  color-scheme:light;
+  --paper:#faf9f5;
+  --card:#ffffff;
+  --soft:#f3f0e8;
+  --ink:#172d3b;
+  --blue:#176b9b;
+  --blue-h:#12587f;
+  --blue-bg:#e8f2f7;
+  --orange:#bb5934;
+  --orange-h:#9a4728;
+  --orange-bg:#f9ebe5;
+  --muted:#5d6a73;
+  --line:#dde3e5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1060px;margin:auto;padding:42px 28px 48px}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.08;letter-spacing:-.035em;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0;max-width:560px;font-size:16px}
+.contacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink)}
+.chip a{text-decoration:none;font-weight:600}
+.chip a:hover{text-decoration:underline}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:24px 0 20px}
+.tabs{display:inline-flex;background:var(--soft);padding:4px;border-radius:8px;gap:4px}
+.tab{border:0;background:transparent;color:var(--muted);font:600 14px/1 inherit;padding:9px 14px;border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
+.tab:hover{color:var(--ink)}
+.tab.is-active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(23,45,59,.1)}
+.tab .cnt{font-weight:600;opacity:.65;margin-left:4px}
+
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 14px}
+.sec-head:first-of-type{margin-top:8px}
+.sec-head h2{font-size:18px;letter-spacing:-.015em;margin:0;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-blue{background:var(--blue)}
+.dot-orange{background:var(--orange)}
+.sec-note{font-size:13px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#b8c6cc;box-shadow:0 4px 14px rgba(23,45,59,.06)}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.badge{font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.badge-lec{background:var(--blue-bg);color:var(--blue)}
+.badge-sem{background:var(--orange-bg);color:var(--orange)}
+.card h3{font-size:19px;line-height:1.25;letter-spacing:-.02em;margin:0}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.5;margin:8px 0 14px}
+.card .hint{font-size:12.5px;color:#74828b;margin:-6px 0 12px}
+.actions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:10px;border-top:1px solid #eef1f2}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:6px;font-size:13.5px;font-weight:600;text-decoration:none;transition:background .15s}
+.btn-lec{background:var(--blue);color:#fff}
+.btn-lec:hover{background:var(--blue-h)}
+.btn-sem{background:var(--orange);color:#fff}
+.btn-sem:hover{background:var(--orange-h)}
+.link-sec{font-size:13.5px;font-weight:500;text-decoration:none;color:var(--muted)}
+.link-sec:hover{color:var(--blue);text-decoration:underline}
+
+details.extra{display:inline-block;position:relative}
+details.extra summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);list-style:none;padding:4px 8px;border-radius:5px;background:var(--soft)}
+details.extra summary::-webkit-details-marker{display:none}
+details.extra summary:hover{color:var(--ink)}
+details.extra[open] .extra-list{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;width:100%}
+.extra-list a{font-size:13px}
+
+.is-hidden{display:none!important}
+
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--muted);font-size:13.5px}
+footer p{margin:0}
+
+@media(max-width:740px){
+  main{padding:26px 18px 36px}
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="eyebrow">Applied Mathematics &amp; Computer Science · Master's course</div>
-<h1>Introduction to Machine Learning</h1>
-<p>From examples to models: ideas, mathematical foundations, and interactive experiments.</p>
-<div class="contacts"><span>Artemy Moseychuk · <a href="https://t.me/gvolsky">@gvolsky</a></span><span>Maria Mitrankova · <a href="https://t.me/mitrankova">@mitrankova</a></span></div>
+  <div>
+    <div class="eyebrow">Applied Mathematics &amp; Computer Science · Master's course</div>
+    <h1>Introduction to Machine Learning</h1>
+    <p class="subtitle">From examples to models: ideas, mathematical foundations, and interactive experiments.</p>
+  </div>
+  <div class="contacts">
+    <span class="chip">Artemy Moseychuk · <a href="https://t.me/gvolsky">@gvolsky</a></span>
+    <span class="chip">Maria Mitrankova · <a href="https://t.me/mitrankova">@mitrankova</a></span>
+  </div>
 </header>
-<section aria-labelledby="lectures"><h2 id="lectures">Lectures</h2>
-  
-<article class="lecture"><div class="number" aria-hidden="true">01</div><div>
-<h3>Learning from examples</h3>
-<p>Supervised learning, nearest neighbors, model selection, validation and cross-validation, weighted voting, and Parzen windows.</p>
-<div class="links"><a class="open" href="lecture1/">Open lecture 1 <span aria-hidden="true">→</span></a><a href="lecture1/index.html" download="lecture1.html">Download HTML</a></div>
-</div></article>
-  
-<article class="lecture"><div class="number" aria-hidden="true">02</div><div>
-<h3>Can we trust a classifier?</h3>
-<p>Confusion matrix, precision and recall, ROC and precision–recall curves, choosing a threshold, multiclass averaging, feature scaling and encoding, the curse of dimensionality, k-d trees, and prototype selection.</p>
-<div class="links"><a class="open" href="lecture2/">Open lecture 2 <span aria-hidden="true">→</span></a><a href="lecture2/index.html" download="lecture2.html">Download HTML</a></div>
-</div></article>
-  
-<article class="lecture"><div class="number" aria-hidden="true">03</div><div>
-<h3>Clustering</h3>
-<p>Unlabeled data, k-means and k-means++, density-based and hierarchical clustering, and evaluating clusters with external and internal metrics.</p>
-<div class="links"><a class="open" href="lecture3/">Open lecture 3 <span aria-hidden="true">→</span></a><a href="lecture3/index.html" download="lecture3.html">Download HTML</a></div>
-</div></article>
-  
-<article class="lecture"><div class="number" aria-hidden="true">04</div><div>
-<h3>Linear Regression I</h3>
-<p>Parametric linear models, ordinary least squares and R², singular XᵀX and Ridge regularization, gradient descent and conditioning, feature engineering, the Bias–Variance tradeoff, and LASSO.</p>
-<div class="links"><a class="open" href="lecture4/">Open lecture 4 <span aria-hidden="true">→</span></a><a href="lecture4/index.html" download="lecture4.html">Download HTML</a></div>
-</div></article>
-  
-<article class="lecture"><div class="number" aria-hidden="true">05</div><div>
-<h3>Linear Regression II &amp; Perceptron</h3>
-<p>Elastic Net, probabilistic view of MSE, Ridge, and LASSO (MLE and MAP), robust regression with MAE, Huber, RANSAC, and Theil–Sen, linear classification, the Perceptron, Novikoff's theorem, and the Pocket algorithm.</p>
-<div class="links"><a class="open" href="lecture5/">Open lecture 5 <span aria-hidden="true">→</span></a><a href="lecture5/index.html" download="lecture5.html">Download HTML</a></div>
-</div></article>
-  
-<article class="lecture"><div class="number" aria-hidden="true">06</div><div>
-<h3>Vapnik–Chervonenkis (VC) Dimension</h3>
-<p>Probabilistic learning model, Hoeffding's inequality and selection bias, union bound, dichotomies and growth functions, shattering, Sauer's lemma, VC dimension of the Perceptron, sample complexity, and the held-out test set.</p>
-<div class="links"><a class="open" href="lecture6/">Open lecture 6 <span aria-hidden="true">→</span></a><a href="lecture6/index.html" download="lecture6.html">Download HTML</a></div>
-</div></article>
 
-<article class="lecture"><div class="number" aria-hidden="true">07</div><div>
-<h3>Neural Networks</h3>
-<p>Multi-layer perceptrons and XOR, Universal Approximation Theorem, sigmoid and Logistic Regression (NLL), stochastic and mini-batch gradient descent, Momentum and Adam, Backpropagation, activation functions and vanishing gradients, SoftMax and Cross-Entropy, and regularization (Weight Decay, Early Stopping, Data Augmentation, Dropout).</p>
-<div class="links"><a class="open" href="lecture7/">Open lecture 7 <span aria-hidden="true">→</span></a><a href="lecture7/index.html" download="lecture7.html">Download HTML</a></div>
-</div></article>
-  
-<p class="note">Slides include interactive examples. On a phone, open the lecture link in your browser; landscape orientation gives the slides more room. The downloaded HTML is suitable for offline viewing on a computer.</p>
+<div class="toolbar">
+  <div class="tabs" role="tablist" aria-label="Filter materials">
+    <button class="tab is-active" data-filter="all" role="tab" aria-selected="true">All <span class="cnt">13</span></button>
+    <button class="tab" data-filter="lecture" role="tab" aria-selected="false">Lectures <span class="cnt">7</span></button>
+    <button class="tab" data-filter="seminar" role="tab" aria-selected="false">Seminars <span class="cnt">6</span></button>
+  </div>
+</div>
+
+<section data-group="lecture">
+  <div class="sec-head">
+    <h2><span class="dot dot-blue"></span>Lectures</h2>
+    <span class="sec-note">Interactive slides</span>
+  </div>
+  <div class="grid">
+    <article class="card" data-type="lecture">
+      <div class="card-top"><span class="badge badge-lec">Lecture 01</span><h3>Learning from examples</h3></div>
+      <p>Supervised learning, nearest neighbors, model selection, validation and cross-validation, weighted voting, and Parzen windows.</p>
+      <div class="actions"><a class="btn btn-lec" href="lecture1/">Open slides</a><a class="link-sec" href="lecture1/index.html" download="lecture1.html">Download HTML</a></div>
+    </article>
+    <article class="card" data-type="lecture">
+      <div class="card-top"><span class="badge badge-lec">Lecture 02</span><h3>Can we trust a classifier?</h3></div>
+      <p>Confusion matrix, precision &amp; recall, ROC and PR curves, threshold choice, multiclass averaging, scaling &amp; encoding, curse of dimensionality, k-d trees, prototype selection.</p>
+      <div class="actions"><a class="btn btn-lec" href="lecture2/">Open slides</a><a class="link-sec" href="lecture2/index.html" download="lecture2.html">Download HTML</a></div>
+    </article>
+    <article class="card" data-type="lecture">
+      <div class="card-top"><span class="badge badge-lec">Lecture 03</span><h3>Clustering</h3></div>
+      <p>Unlabeled data, k-means and k-means++, density-based and hierarchical clustering, external and internal evaluation metrics.</p>
+      <div class="actions"><a class="btn btn-lec" href="lecture3/">Open slides</a><a class="link-sec" href="lecture3/index.html" download="lecture3.html">Download HTML</a></div>
+    </article>
+    <article class="card" data-type="lecture">
+      <div class="card-top"><span class="badge badge-lec">Lecture 04</span><h3>Linear Regression I</h3></div>
+      <p>Parametric linear models, OLS and R², singular XᵀX and Ridge regularization, gradient descent and conditioning, feature engineering, Bias–Variance tradeoff, and LASSO.</p>
+      <div class="actions"><a class="btn btn-lec" href="lecture4/">Open slides</a><a class="link-sec" href="lecture4/index.html" download="lecture4.html">Download HTML</a></div>
+    </article>
+    <article class="card" data-type="lecture">
+      <div class="card-top"><span class="badge badge-lec">Lecture 05</span><h3>Linear Regression II &amp; Perceptron</h3></div>
+      <p>Elastic Net, probabilistic view (MLE &amp; MAP), robust regression (MAE, Huber, RANSAC, Theil–Sen), linear classification, Perceptron, Novikoff's theorem, Pocket algorithm.</p>
+      <div class="actions"><a class="btn btn-lec" href="lecture5/">Open slides</a><a class="link-sec" href="lecture5/index.html" download="lecture5.html">Download HTML</a></div>
+    </article>
+    <article class="card" data-type="lecture">
+      <div class="card-top"><span class="badge badge-lec">Lecture 06</span><h3>Vapnik–Chervonenkis (VC) Dimension</h3></div>
+      <p>Probabilistic learning model, Hoeffding's inequality &amp; selection bias, union bound, dichotomies &amp; growth functions, shattering, Sauer's lemma, Perceptron VC dim, sample complexity.</p>
+      <div class="actions"><a class="btn btn-lec" href="lecture6/">Open slides</a><a class="link-sec" href="lecture6/index.html" download="lecture6.html">Download HTML</a></div>
+    </article>
+    <article class="card" data-type="lecture">
+      <div class="card-top"><span class="badge badge-lec">Lecture 07</span><h3>Neural Networks</h3></div>
+      <p>MLP &amp; XOR, Universal Approximation Theorem, sigmoid &amp; Logistic Regression (NLL), SGD/Mini-Batch, Momentum &amp; Adam, Backpropagation, ReLU &amp; vanishing gradients, SoftMax, regularization.</p>
+      <div class="actions"><a class="btn btn-lec" href="lecture7/">Open slides</a><a class="link-sec" href="lecture7/index.html" download="lecture7.html">Download HTML</a></div>
+    </article>
+  </div>
 </section>
-<section aria-labelledby="seminars"><h2 id="seminars">Seminars</h2>
-<article class="seminar"><h3>Seminar 1 · NumPy and nearest neighbors</h3>
-<p>Working with arrays, broadcasting, nearest-neighbor classification, and model evaluation.</p>
-<div class="links"><a class="open" href="seminar1/ML_1_Seminar_1_numpy_kNN.ipynb" download>Download notebook (.ipynb)</a></div></article>
-<article class="seminar"><h3>Additional NumPy exercises</h3>
-<p>Extra practice with array operations.</p>
-<div class="links"><a class="open" href="seminar1/numpy_exercises.ipynb" download>Download exercises (.ipynb)</a></div></article>
-<article class="seminar"><h3>Seminar 2 · Classification metrics and nearest-neighbor search</h3>
-<p>Churn prediction, preprocessing pipelines, confusion matrices, ROC and precision–recall curves, threshold selection, k-d trees, multiclass metrics, and feature selection.</p>
-<p>Download both files and keep the CSV in the same folder as the notebook.</p>
-<div class="links"><a class="open" href="seminar2/ML_seminar_2_metrics.ipynb" download>Download notebook (.ipynb)</a><a href="seminar2/WA_Fn-UseC_-Telco-Customer-Churn.csv" download>Download dataset (.csv)</a></div></article>
-<article class="seminar"><h3>Seminar 3 · Clustering: algorithms, parameters, and result validation</h3>
-<p>k-means, DBSCAN and k-distance, agglomerative clustering & connectivity constraint, external and internal metrics, color quantization.</p>
-<div class="links"><a class="open" href="seminar3/ML_seminar_3_clustering.ipynb" download>Download notebook (.ipynb)</a></div></article>
-<article class="seminar"><h3>Seminar 4 · Linear regression</h3>
-<p>Predicting fuel economy with ordinary least squares, Ridge, and Lasso, comparing polynomial features by cross-validation, and interpreting residuals.</p>
-<p>Download both files and keep the CSV in the same folder as the notebook.</p>
-<div class="links"><a class="open" href="seminar4/ML_seminar_4_regression.ipynb" download>Download notebook (.ipynb)</a><a href="seminar4/auto-mpg.csv" download>Download dataset (.csv)</a></div>
-<p>Dataset: <a href="https://doi.org/10.24432/C5859H">Auto MPG by R. Quinlan, UCI Machine Learning Repository</a>, provided here in CSV format under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-</article>
-<article class="seminar"><h3>Seminar 5 · Robust regression and RANSAC</h3>
-<p>Comparing OLS, Huber, and RANSAC on data with outliers, then using SIFT and RANSAC to align photographs.</p>
-<p>Download the notebook and keep all four images in the same folder.</p>
-<div class="links"><a class="open" href="seminar5/ML_seminar_5_RANSAC.ipynb" download>Download notebook (.ipynb)</a><a href="seminar5/image_01.png" download>Download image 1</a><a href="seminar5/image_02.png" download>Download image 2</a><a href="seminar5/image_03.jpg" download>Download image 3</a><a href="seminar5/image_04.jpg" download>Download image 4</a></div></article>
+
+<section data-group="seminar">
+  <div class="sec-head">
+    <h2><span class="dot dot-orange"></span>Seminars &amp; Practice</h2>
+    <span class="sec-note">Jupyter notebooks &amp; datasets</span>
+  </div>
+  <div class="grid">
+    <article class="card" data-type="seminar">
+      <div class="card-top"><span class="badge badge-sem">Seminar 01</span><h3>NumPy and nearest neighbors</h3></div>
+      <p>Working with arrays, broadcasting, nearest-neighbor classification, and model evaluation.</p>
+      <div class="actions"><a class="btn btn-sem" href="seminar1/ML_1_Seminar_1_numpy_kNN.ipynb" download>Notebook (.ipynb)</a></div>
+    </article>
+    <article class="card" data-type="seminar">
+      <div class="card-top"><span class="badge badge-sem">Extra 01</span><h3>Additional NumPy exercises</h3></div>
+      <p>Extra practice with array operations and vectorization.</p>
+      <div class="actions"><a class="btn btn-sem" href="seminar1/numpy_exercises.ipynb" download>Exercises (.ipynb)</a></div>
+    </article>
+    <article class="card" data-type="seminar">
+      <div class="card-top"><span class="badge badge-sem">Seminar 02</span><h3>Metrics &amp; nearest-neighbor search</h3></div>
+      <p>Churn prediction, preprocessing pipelines, confusion matrices, ROC/PR curves, threshold selection, k-d trees, multiclass metrics, feature selection.</p>
+      <p class="hint">Keep the CSV in the same folder as the notebook.</p>
+      <div class="actions"><a class="btn btn-sem" href="seminar2/ML_seminar_2_metrics.ipynb" download>Notebook (.ipynb)</a><a class="link-sec" href="seminar2/WA_Fn-UseC_-Telco-Customer-Churn.csv" download>Dataset (.csv)</a></div>
+    </article>
+    <article class="card" data-type="seminar">
+      <div class="card-top"><span class="badge badge-sem">Seminar 03</span><h3>Clustering &amp; validation</h3></div>
+      <p>k-means, DBSCAN and k-distance, agglomerative clustering &amp; connectivity constraint, external and internal metrics, color quantization.</p>
+      <div class="actions"><a class="btn btn-sem" href="seminar3/ML_seminar_3_clustering.ipynb" download>Notebook (.ipynb)</a></div>
+    </article>
+    <article class="card" data-type="seminar">
+      <div class="card-top"><span class="badge badge-sem">Seminar 04</span><h3>Linear regression</h3></div>
+      <p>Predicting fuel economy with OLS, Ridge, and Lasso, comparing polynomial features by cross-validation, interpreting residuals.</p>
+      <p class="hint">Dataset: <a href="https://doi.org/10.24432/C5859H">Auto MPG</a> (UCI, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+      <div class="actions"><a class="btn btn-sem" href="seminar4/ML_seminar_4_regression.ipynb" download>Notebook (.ipynb)</a><a class="link-sec" href="seminar4/auto-mpg.csv" download>Dataset (.csv)</a></div>
+    </article>
+    <article class="card" data-type="seminar">
+      <div class="card-top"><span class="badge badge-sem">Seminar 05</span><h3>Robust regression &amp; RANSAC</h3></div>
+      <p>Comparing OLS, Huber, and RANSAC on data with outliers, then using SIFT and RANSAC to align photographs.</p>
+      <p class="hint">Keep all four images in the same folder as the notebook.</p>
+      <div class="actions">
+        <a class="btn btn-sem" href="seminar5/ML_seminar_5_RANSAC.ipynb" download>Notebook (.ipynb)</a>
+        <details class="extra"><summary>+ 4 images ▾</summary><div class="extra-list"><a href="seminar5/image_01.png" download>image_01.png</a><a href="seminar5/image_02.png" download>image_02.png</a><a href="seminar5/image_03.jpg" download>image_03.jpg</a><a href="seminar5/image_04.jpg" download>image_04.jpg</a></div></details>
+      </div>
+    </article>
+  </div>
 </section>
-<footer><p>The backbone of this course comes from the course by Alexey Shpilman and Oleg Svidchenko.</p><p><a href="https://github.com/gvolsky/hse-ml-course">Course repository</a></p></footer>
+
+<footer>
+  <p>The backbone of this course comes from the course by Alexey Shpilman and Oleg Svidchenko.</p>
+  <p><a href="https://github.com/gvolsky/hse-ml-course">Course repository</a></p>
+</footer>
 </main>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var groups = document.querySelectorAll('section[data-group]');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      var active = t.getAttribute('data-filter');
+      tabs.forEach(function(x){
+        x.classList.toggle('is-active', x === t);
+        x.setAttribute('aria-selected', x === t ? 'true' : 'false');
+      });
+      groups.forEach(function(sec){
+        var g = sec.getAttribute('data-group');
+        sec.classList.toggle('is-hidden', active !== 'all' && active !== g);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
